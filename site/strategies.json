@@ -1,0 +1,12 @@
+{
+  "tlsrec-split": "--tlsrec=sniext+1 --split-pos=1,midsld",
+  "split-sni": "--split-pos=1,midsld",
+  "split-sniext": "--split-pos=sniext+1",
+  "multisplit": "--split-pos=1,sniext+1,host+1,midsld,endhost-1",
+  "tlsrec-midsld": "--tlsrec=midsld",
+  "split-disorder": "--split-pos=1,midsld --disorder",
+  "oob": "--split-pos=1 --oob",
+  "http-tricks": "--hostcase --hostdot --methodeol --split-pos=method+2",
+  "hostpad": "--hostpad=1024",
+  "aggressive": "--tlsrec=sniext+1 --split-pos=1,midsld --disorder --hostcase --domcase"
+}

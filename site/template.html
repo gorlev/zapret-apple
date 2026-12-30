@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="{{canonical}}">
+<link rel="alternate" hreflang="en" href="{{base}}">
+<link rel="alternate" hreflang="tr" href="{{base}}tr/">
+<link rel="alternate" hreflang="x-default" href="{{base}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zapret">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:locale" content="{{locale}}">
+<meta property="og:image" content="{{base}}img/og-{{lang}}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{root}}img/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{root}}img/touch-icon.png">
+<link rel="preload" href="{{root}}fonts/sofia-sans-semi-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}style.css">
+<script src="{{root}}boot.js"></script>
+<script src="{{root}}main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+
+<main id="main">
+<section class="hero" id="top" data-on="false"
+  data-off-title="{{off_title}}" data-on-title="{{on_title}}" data-off-text="{{off_text}}" data-on-text="{{on_text}}"
+  data-pause="{{pause}}" data-play="{{play}}" data-bad="{{try_bad}}">
+  <div class="flood" aria-hidden="true"></div>
+  <canvas aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="brand" href="#top">
+      <svg viewBox="200 150 624 700" aria-hidden="true"><path d="M490 214 236 300v216c0 164 116 268 254 316Z"/><path opacity=".7" d="M534 170l254 86v216c0 164-116 268-254 316Z"/></svg>
+      Zapret
+    </a>
+    <nav aria-label="{{nav_label}}">
+      <a href="#apps">{{nav_apps}}</a>
+      <a href="#strategies">{{nav_strategies}}</a>
+      <a href="#install">{{nav_install}}</a>
+      <a href="#privacy">{{nav_privacy}}</a>
+    </nav>
+    <a class="lang" href="{{other_href}}" hreflang="{{other}}" lang="{{other}}" data-lang="{{other}}">{{other_name}}</a>
+  </header>
+
+  <div class="pitch">
+    <h1>{{h1}}</h1>
+    <p>{{sub}}</p>
+    <a class="get" href="#apps">{{get}}</a>
+  </div>
+
+  <div class="power">
+    <button type="button" role="switch" aria-checked="false" aria-labelledby="power-title" aria-describedby="power-text">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7v16M34.5 12.5a16 16 0 1 1-21 0"/></svg>
+    </button>
+    <p class="power-title" id="power-title">{{off_title}}</p>
+    <p class="power-text" id="power-text"></p>
+    <p class="sr" role="status"></p>
+  </div>
+
+  <div class="lane" aria-hidden="true"></div>
+
+  <form class="try" novalidate>
+    <label for="site">{{try_label}}</label>
+    <div class="try-row">
+      <input id="site" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24" placeholder="discord.com" aria-describedby="try-note">
+      <button type="submit">{{try_send}}</button>
+      <button type="button" class="pause" aria-label="{{pause}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7Z"/></svg></button>
+    </div>
+    <p class="try-note" id="try-note" aria-live="polite">{{try_note}}</p>
+  </form>
+</section>
+
+<section class="apps" id="apps">
+  <div class="wrap">
+    <h2>{{apps_h}}</h2>
+    <p class="lead">{{apps_p}}</p>
+  </div>
+  <div class="pair">
+    <svg width="0" height="0" class="sr" aria-hidden="true"><clipPath id="half-l" clipPathUnits="objectBoundingBox"><path d="M1 0 0 .139V.489C0 .754 .457 .922 1 1Z"/></clipPath><clipPath id="half-r" clipPathUnits="objectBoundingBox"><path d="M0 0 1 .139V.489C1 .754 .543 .922 0 1Z"/></clipPath></svg>
+    <article class="app app-mac">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="{{root}}img/mac-dark.webp"><img src="{{root}}img/mac-light.webp" width="2064" height="1296" loading="lazy" alt="{{mac_alt}}"></picture>
+      <div>
+        <h3>ZapretMac</h3>
+        <p>{{mac_p}}</p>
+        <p class="needs">{{mac_needs}}</p>
+        <p class="acts"><a class="btn" href="https://github.com/gorlev/ZapretMac/releases/latest">{{mac_get}}</a> <a href="https://github.com/gorlev/ZapretMac">{{source}}</a></p>
+      </div>
+    </article>
+    <article class="app app-ios">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="{{root}}img/ios-dark.webp"><img src="{{root}}img/ios-light.webp" width="1995" height="1473" loading="lazy" alt="{{ios_alt}}"></picture>
+      <div>
+        <h3>{{ios_name}}</h3>
+        <p>{{ios_p}}</p>
+        <p class="needs">{{ios_needs}}</p>
+        <p class="acts"><a class="btn" href="https://github.com/gorlev/Zapret-iOS/releases/latest">{{ios_get}}</a> <a href="https://github.com/gorlev/Zapret-iOS">{{source}}</a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="ways" id="strategies">
+  <div class="wrap">
+    <h2>{{ways_h}}</h2>
+    <p class="lead">{{ways_p}}</p>
+    <div class="wire" aria-hidden="true"><div class="wire-row"></div></div>
+    <div class="ways-grid">
+      <fieldset class="picks">
+        <legend class="sr">{{ways_legend}}</legend>
+{{strategies}}
+      </fieldset>
+      <div class="told" aria-live="polite"><p class="told-text"></p><p class="told-key">{{ways_key}}</p><code></code></div>
+    </div>
+  </div>
+</section>
+
+<section class="finder">
+  <div class="wrap finder-grid">
+    <img src="{{root}}img/finder.webp" width="606" height="1159" loading="lazy" alt="{{finder_alt}}">
+    <div>
+      <h2>{{finder_h}}</h2>
+      <p class="lead">{{finder_p}}</p>
+      <dl class="kinds">
+        <div><dt>{{kind1}}</dt><dd>{{kind1_p}}</dd></div>
+        <div><dt>{{kind2}}</dt><dd>{{kind2_p}}</dd></div>
+        <div><dt>{{kind3}}</dt><dd>{{kind3_p}}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <h2>{{more_h}}</h2>
+    <dl class="more-list">
+      <div><dt>{{m1}}</dt><dd>{{m1_p}}</dd></div>
+      <div><dt>{{m2}}</dt><dd>{{m2_p}}</dd></div>
+      <div><dt>{{m3}}</dt><dd>{{m3_p}}</dd></div>
+      <div><dt>{{m4}}</dt><dd>{{m4_p}}</dd></div>
+      <div><dt>{{m5}}</dt><dd>{{m5_p}}</dd></div>
+      <div><dt>{{m6}}</dt><dd>{{m6_p}}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <div class="wrap">
+    <h2>{{install_h}}</h2>
+    <div class="tabs" role="tablist" aria-label="{{install_label}}">
+      <button type="button" role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="true">Mac</button>
+      <button type="button" role="tab" id="tab-ios" aria-controls="panel-ios" aria-selected="false">{{tab_ios}}</button>
+    </div>
+    <div role="tabpanel" id="panel-mac" aria-labelledby="tab-mac">
+      <ol>
+        <li><h3>{{im1}}</h3><p>{{im1_p}}</p></li>
+        <li><h3>{{im2}}</h3><p>{{im2_p}}</p></li>
+        <li><h3>{{im3}}</h3><p>{{im3_p}}</p></li>
+      </ol>
+      <p class="aside">{{im_note}}</p>
+    </div>
+    <div role="tabpanel" id="panel-ios" aria-labelledby="tab-ios">
+      <ol>
+        <li><h3>{{ii1}}</h3><p>{{ii1_p}}</p></li>
+        <li><h3>{{ii2}}</h3><p>{{ii2_p}}</p></li>
+        <li><h3>{{ii3}}</h3><p>{{ii3_p}}</p></li>
+      </ol>
+      <p class="aside">{{ii_note}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="honest" id="privacy">
+  <div class="wrap honest-grid">
+    <div><h2>{{priv_h}}</h2><ul><li>{{priv1}}</li><li>{{priv2}}</li><li>{{priv3}}</li><li>{{priv4}}</li></ul></div>
+    <div><h2>{{lim_h}}</h2><ul><li>{{lim1}}</li><li>{{lim2}}</li><li>{{lim3}}</li><li>{{lim4}}</li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="word" aria-hidden="true"><span>zap</span><span>ret</span></p>
+    <p>{{foot1}}</p>
+    <p>{{foot2}}</p>
+    <p class="links"><a href="https://github.com/gorlev/ZapretMac">ZapretMac</a> <a href="https://github.com/gorlev/Zapret-iOS">{{ios_name}}</a> <a href="https://github.com/gorlev/Zapret-iOS/issues/new/choose">{{foot_issue}}</a></p>
+  </div>
+</footer>
+</body>
+</html>
