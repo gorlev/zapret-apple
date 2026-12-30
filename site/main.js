@@ -4,9 +4,14 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 const ease = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
 
-$('.lang').addEventListener('click', e => {
-  try { localStorage.setItem('lang', e.currentTarget.dataset.lang); } catch {}
+const menu = $('.lang');
+menu.addEventListener('click', e => {
+  const lang = e.target.closest('a')?.dataset.lang;
+  if (lang) try { localStorage.setItem('lang', lang); } catch {}
 });
+document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
+menu.addEventListener('focusout', e => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false; });
+menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.open = false; $('summary', menu).focus(); } });
 
 /* The middle of the name before the ending: tpws calls this position "midsld". */
 function middle(name) {
@@ -20,7 +25,7 @@ function middle(name) {
 
 const hero = $('.hero'), canvas = $('.hero canvas'), ctx = canvas.getContext('2d');
 const power = $('.power button'), lane = $('.lane');
-const names = ['discord.com', 'wattpad.com', 'roblox.com'];
+const names = hero.dataset.names.split(' ');
 const GLYPHS = 'abcdefghijklmnoprstuvwyz0123456789.-';
 const CELL_W = 16, CELL_H = 20;
 const glyph = () => GLYPHS[Math.random() * GLYPHS.length | 0];
@@ -237,7 +242,7 @@ pause.addEventListener('click', () => {
 });
 
 const note = $('.try-note'), noteText = note.textContent;
-$('.try').addEventListener('submit', e => {
+$('.try').addEventListener('submit', async e => {
   e.preventDefault();
   const field = $('#site');
   const value = (field.value.trim() || field.placeholder).toLowerCase().replace(/^\w+:\/\//, '').replace(/[/:?#].*$/, '').replace(/^www\./, '');
@@ -245,6 +250,8 @@ $('.try').addEventListener('submit', e => {
   note.textContent = good ? noteText : hero.dataset.bad;
   field.toggleAttribute('aria-invalid', !good);
   if (!good) return field.focus();
+  // Letters outside the Latin alphabet come from another font file.
+  await document.fonts.load('850 40px "Sofia Sans Semi Condensed"', value).catch(() => {});
   setName(value);
   if (paused) pause.click();
   drawStill();

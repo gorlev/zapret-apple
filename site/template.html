@@ -9,9 +9,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="{{canonical}}">
-<link rel="alternate" hreflang="en" href="{{base}}">
-<link rel="alternate" hreflang="tr" href="{{base}}tr/">
-<link rel="alternate" hreflang="x-default" href="{{base}}">
+{{alternates}}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zapret">
 <meta property="og:title" content="{{title}}">
@@ -26,7 +24,7 @@
 <link rel="apple-touch-icon" href="{{root}}img/touch-icon.png">
 <link rel="preload" href="{{root}}fonts/sofia-sans-semi-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{root}}style.css">
-<script src="{{root}}boot.js"></script>
+<script src="{{root}}boot.js" data-langs="{{langs}}"></script>
 <script src="{{root}}main.js" defer></script>
 </head>
 <body>
@@ -35,7 +33,7 @@
 <main id="main">
 <section class="hero" id="top" data-on="false"
   data-off-title="{{off_title}}" data-on-title="{{on_title}}" data-off-text="{{off_text}}" data-on-text="{{on_text}}"
-  data-pause="{{pause}}" data-play="{{play}}" data-bad="{{try_bad}}">
+  data-pause="{{pause}}" data-play="{{play}}" data-bad="{{try_bad}}" data-names="{{sites}}">
   <div class="flood" aria-hidden="true"></div>
   <canvas aria-hidden="true"></canvas>
 
@@ -50,7 +48,12 @@
       <a href="#install">{{nav_install}}</a>
       <a href="#privacy">{{nav_privacy}}</a>
     </nav>
-    <a class="lang" href="{{other_href}}" hreflang="{{other}}" lang="{{other}}" data-lang="{{other}}">{{other_name}}</a>
+    <details class="lang">
+      <summary aria-label="{{lang_label}}: {{name}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>{{name}}</summary>
+      <ul>
+{{languages}}
+      </ul>
+    </details>
   </header>
 
   <div class="pitch">
@@ -73,7 +76,7 @@
   <form class="try" novalidate>
     <label for="site">{{try_label}}</label>
     <div class="try-row">
-      <input id="site" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24" placeholder="discord.com" aria-describedby="try-note">
+      <input id="site" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24" placeholder="{{site}}" aria-describedby="try-note">
       <button type="submit">{{try_send}}</button>
       <button type="button" class="pause" aria-label="{{pause}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7Z"/></svg></button>
     </div>

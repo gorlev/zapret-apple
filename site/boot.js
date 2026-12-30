@@ -1,8 +1,13 @@
-// Turkish visitors start on the Turkish page, unless they have chosen a language here before.
+// Visitors start in their own language, unless they have chosen one here before.
 (() => {
+  document.documentElement.classList.add('js');
   let saved;
   try { saved = localStorage.getItem('lang'); } catch {}
-  const here = document.documentElement.lang;
-  if (!saved && here === 'en' && /^tr\b/i.test(navigator.language)) location.replace('tr/' + location.hash);
-  document.documentElement.classList.add('js');
+  if (saved || document.documentElement.lang !== 'en') return;
+  const langs = document.currentScript.dataset.langs.split(' ');
+  for (const wanted of navigator.languages) {
+    const lang = langs.find(l => l.split('-')[0] === wanted.toLowerCase().split('-')[0]);
+    if (lang === 'en') return;
+    if (lang) return location.replace(lang + '/' + location.hash);
+  }
 })();

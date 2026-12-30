@@ -53,9 +53,18 @@ p { text-wrap: pretty; }
 .brand { display: flex; align-items: center; gap: .5rem; font: 800 1.6rem/1 var(--display); }
 .brand svg { height: 1.7rem; width: auto; fill: currentColor; }
 .bar nav { display: flex; gap: 1.75rem; }
-.lang { margin-left: auto; }
+.lang { position: relative; z-index: 2; margin-left: auto; }
+.lang summary { display: flex; align-items: center; gap: .45rem; padding: .4rem 0; cursor: pointer; list-style: none; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.lang ul { position: absolute; right: 0; top: 100%; min-width: 11rem; margin-top: .4rem; padding: .4rem; list-style: none; border-radius: .9rem; background: var(--raise); color: var(--ink); box-shadow: 0 1rem 2.5rem rgb(5 12 38 / .35); }
+.lang li a { display: block; padding: .55rem .8rem; border-radius: .55rem; }
+.lang li a:hover { background: var(--bg); }
+.lang [aria-current] { font-weight: 750; }
 .pitch { padding: clamp(1rem, 5vh, 3.5rem) 3rem 0 0; }
 h1 { font-size: clamp(3rem, min(5.9vw, 10.4vh), 6rem); max-width: 10.5em; }
+/* Russian words are longer. */
+h1:lang(ru) { font-size: clamp(2.6rem, min(5vw, 8.4vh), 5.2rem); max-width: 11.5em; }
 .pitch p { max-width: 30em; margin-top: 1.4rem; font-size: 1.25rem; line-height: 1.45; }
 .get { display: inline-block; margin-top: 1.5rem; padding: .75rem 1.5rem; border-radius: 2rem; background: var(--fg); color: var(--off-bg); font-weight: 700; text-decoration: none; }
 .get:hover { text-decoration: underline; }
@@ -90,8 +99,8 @@ section:not(.hero) { padding-block: clamp(5rem, 10vw, 9rem); }
 /* Two apps in the two halves of the icon's shield, which meet as the section scrolls in. */
 .apps { overflow: clip; padding-bottom: 6rem !important; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.4vw, 2.4rem); width: min(100% - 3rem, 88rem); margin: 3rem auto 0; }
-.app { display: flex; flex-direction: column; color: #F2FAFC; background: linear-gradient(#0B7285, #0D1A47 88%); clip-path: url(#half-l); padding: 9.5rem 3rem 12rem 2.5rem; }
-.app-ios { background: linear-gradient(#3A93A6, #21356F 88%); clip-path: url(#half-r); margin-top: -2.75rem; margin-bottom: 2.75rem; padding: 9.5rem 2.5rem 12rem 3rem; }
+.app { display: flex; flex-direction: column; color: #F2FAFC; background: linear-gradient(#0B7285, #0D1A47 88%); clip-path: url(#half-l); padding: 9.5rem 3rem 15.5rem 2.5rem; }
+.app-ios { background: linear-gradient(#3A93A6, #21356F 88%); clip-path: url(#half-r); margin-top: -2.75rem; margin-bottom: 2.75rem; padding: 9.5rem 2.5rem 15.5rem 3rem; }
 .app picture { display: grid; align-items: center; aspect-ratio: 1.45; }
 .app img { width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 1.2rem 1.6rem rgb(5 12 38 / .45)); }
 .app > div { margin-top: 1.75rem; }
@@ -172,7 +181,7 @@ footer p { max-width: 42rem; margin-top: 1rem; }
   body { font-size: 1.125rem; }
   .hero { display: flex; flex-direction: column; min-height: 0; padding-bottom: 1.75rem; }
   .bar { gap: 1rem; }
-  .pitch { display: contents; } .get { order: 4; align-self: flex-start; } h1 { margin-top: .5rem; font-size: clamp(2.7rem, 12.4vw, 4rem); }
+  .pitch { display: contents; } .get { order: 4; align-self: flex-start; } h1 { margin-top: .5rem; font-size: clamp(2.7rem, 12.4vw, 4rem); } h1:lang(ru) { font-size: clamp(2rem, 10.6vw, 4rem); }
   .pitch p { margin-top: .9rem; font-size: 1.125rem; }
   .lane { order: 1; min-height: 17rem; }
   .power { order: 2; padding: 0; } .power button { width: 7.5rem; }
