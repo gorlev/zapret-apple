@@ -67,9 +67,10 @@ function setName(next, keepTime) {
   name = next; mid = middle(name);
   const room = vertical ? W - 48 : W - wall.x - wall.w - 56;
   const tall = lane.getBoundingClientRect().height;
+  // On a phone the name waits above the wall; this size keeps it clear of the text over it.
   const font = s => `850 ${s}px "Sofia Sans Semi Condensed", "Arial Narrow", sans-serif`;
   ctx.font = font(100);
-  fs = Math.min(room / ctx.measureText(name).width * 100, vertical ? 78 : Math.min(170, tall * .62));
+  fs = Math.min(room / ctx.measureText(name).width * 100, vertical ? Math.min(78, (tall - wall.h) / 3.2) : Math.min(170, tall * .62));
   ctx.font = font(fs);
   letters = [...name].map((ch, i) => ({ ch, x: ctx.measureText(name.slice(0, i)).width }));
   nameW = ctx.measureText(name).width;
