@@ -16,6 +16,7 @@ python3 -m http.server 4178 --directory build/site
 - `site/template.html`, `style.css`, `main.js`: the page. `main.js` draws the wall of letters on a canvas.
 - `site/strings/`: one file per language, named by its code. A new file is enough to add a language: the menu, the links for search engines, and the choice by browser language follow from it. The build stops when a text is missing.
   - `sites` are the names that run into the wall. Pick well-known ones that networks block where the language is spoken; the first is also the example in the text field.
+- `site/img/<code>/`: the pictures of the apps in that language, for light and dark mode.
 - `site/img/og-<code>.png`: the 1200 × 630 picture that link previews show, one per language.
 - `site/strategies.json`: the apps' built-in strategies and their `tpws` options. Keep it the same as `Presets.swift` in the apps.
 
