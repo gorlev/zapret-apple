@@ -162,6 +162,7 @@ dd { margin: .3rem 0 0; color: var(--soft); }
 .install li::before { content: counter(n); display: block; margin-bottom: .75rem; font: 850 4rem/.8 var(--display); color: var(--link); }
 .install li p { margin-top: .5rem; color: var(--soft); }
 .aside { max-width: 44rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.aside-more { max-width: 44rem; margin-top: 1rem; }
 [role=tabpanel][hidden] { display: none; }
 
 .honest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem clamp(2rem, 8vw, 8rem); }
